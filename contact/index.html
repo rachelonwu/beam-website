@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact — BEAM</title>
+  <meta name="description" content="Get in touch with BEAM (Black Expression Arts & Media), the team behind VISIONS Film Festival.">
+  <meta name="theme-color" content="#050507">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Contact — BEAM">
+  <meta property="og:description" content="Get in touch with BEAM (Black Expression Arts & Media), the team behind VISIONS Film Festival.">
+  <meta property="og:image" content="../assets/og-image.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../" aria-label="BEAM home">
+        <span class="brand__mark">BEAM</span>
+        <span class="brand__sub">Black Expression Arts &amp; Media</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="nav" id="site-nav" aria-label="Primary">
+        <ul class="nav__list">
+          <!-- Each event gets its own tab. To add one, copy the VISIONS line in every page. -->
+          <li><a href="../about/">About</a></li>
+          <li><a href="../visions/" class="nav__event">VISIONS</a></li>
+          <li><a href="../submit/">Submit a Film</a></li>
+          <li><a href="../partners/">Partners</a></li>
+          <li><a href="../contact/" aria-current="page">Contact</a></li>
+        </ul>
+        <a class="btn btn--primary btn--sm" data-link="tickets" href="https://www.eventbrite.com/">Get tickets <span class="arrow" aria-hidden="true">→</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="streak" data-streak aria-hidden="true"></div>
+      <div class="wrap">
+        <p class="eyebrow">Contact</p>
+        <h1 class="display display--xl">Get in<br><em>touch</em></h1>
+        <p class="lead">Questions about VISIONS, press, or collaborating with BEAM? We'd love to hear from you.</p>
+      </div>
+    </section>
+
+    <section class="section--tight" style="padding-bottom:clamp(4.5rem,11vw,9rem)">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow">The team</p>
+          <ul class="contact-list">
+          <li><span>Michael Ewing</span><a href="mailto:meewing@mit.edu">meewing@mit.edu</a></li>
+          <li><span>Henry Marshall</span><a href="mailto:hmarsh@mit.edu">hmarsh@mit.edu</a></li>
+          <li><span>David Sanwo</span><a href="mailto:dasanwo@mit.edu">dasanwo@mit.edu</a></li>
+            <li><span>Instagram</span><a data-link="instagram" href="https://www.instagram.com/blackexpressionartsmedia/">@blackexpressionartsmedia ↗</a></li>
+          </ul>
+          <p class="muted" style="margin-top:2rem;font-size:.95rem">Interested in sponsoring? Visit <a href="../partners/#join">Partners</a>. Filmmakers, head to <a href="../submit/">Submit a Film</a>.</p>
+        </div>
+        <form class="form frame" data-form="contact" novalidate>
+          <div class="row">
+            <div class="field"><label for="c-name">Name</label><input id="c-name" name="name" autocomplete="name" required></div>
+            <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
+          </div>
+          <div class="field">
+            <label for="c-topic">Topic</label>
+            <select id="c-topic" name="topic" required>
+              <option value="">Select one</option>
+              <option>VISIONS tickets &amp; attendance</option>
+              <option>Film submissions</option>
+              <option>Press &amp; media</option>
+              <option>Volunteering</option>
+              <option>General question</option>
+            </select>
+          </div>
+          <div class="field"><label for="c-msg">Message</label><textarea id="c-msg" name="message" required></textarea></div>
+          <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div style="display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap">
+            <button class="btn btn--primary" type="submit">Send message <span class="arrow" aria-hidden="true">→</span></button>
+            <p class="form-status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer__grid">
+        <div>
+          <p class="footer__big">BEAM</p>
+          <p>Black Expression Arts &amp; Media. Founded by Black MIT engineering students who share a passion for film, art, technology, and storytelling.</p>
+        </div>
+        <div>
+          <p class="footer__title">Explore</p>
+          <ul class="footer__list">
+            <li><a href="../about/">About BEAM</a></li>
+            <li><a href="../submit/">Submit a Film</a></li>
+            <li><a href="../partners/">Partners</a></li>
+            <li><a href="../contact/">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer__title">Events</p>
+          <ul class="footer__list">
+            <li><a href="../visions/">VISIONS Film Festival 2027</a></li>
+            <li><a data-link="tickets" href="https://www.eventbrite.com/">Tickets on Eventbrite ↗</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer__title">Follow</p>
+          <ul class="footer__list">
+            <li><a data-link="instagram" href="https://www.instagram.com/blackexpressionartsmedia/">Instagram ↗</a></li>
+            <li><a href="../contact/">Get in touch</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© <span data-year>2026</span> Black Expression Arts &amp; Media (BEAM)</span>
+        <span>Cambridge, Massachusetts</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js" defer></script>
+</body>
+</html>

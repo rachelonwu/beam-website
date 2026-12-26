@@ -1,0 +1,93 @@
+# BEAM — Black Expression Arts & Media
+
+Official website for BEAM and its events, starting with **VISIONS Film Festival 2027**
+(February 27, 2027 · Wong Auditorium, MIT).
+
+This is a plain static site: HTML, CSS, and JavaScript, with no build step and nothing to install.
+It runs on **GitHub Pages** for free and works with a custom domain.
+
+## Site map
+
+| Page | File | Purpose (from the user flow) |
+|---|---|---|
+| Home | `index.html` | Entry point. Routes visitors by what they want: Learn, Submit, Partner, Contact, or Tickets |
+| About | `about/index.html` | About BEAM: mission, goals, Why MIT, founders |
+| VISIONS | `visions/index.html` | Event page: 2-pager content, itinerary, speakers, filmmakers, Instagram, Eventbrite |
+| Submit a Film | `submit/index.html` | How to submit → FilmFreeway |
+| Partners | `partners/index.html` | Current partners + sponsorship contact form |
+| Contact | `contact/index.html` | Team emails, Instagram, general contact form |
+| 404 | `404.html` | Not-found page |
+
+Shared files: `css/styles.css` (all styling), `js/main.js` (links, forms, countdown, animation), `assets/`.
+
+## Before launch: things to fill in
+
+All of these live in the `SITE` block at the top of **`js/main.js`**:
+
+1. **Eventbrite link**: `SITE.links.tickets`. Every "Get tickets" button on the site updates automatically.
+2. **FilmFreeway link**: `SITE.links.filmfreeway`.
+3. **Forms**: create two free forms at [formspree.io](https://formspree.io) (Contact, Sponsorship) and paste each
+   form ID into `SITE.forms.contact.formspreeId` and `SITE.forms.sponsorship.formspreeId`.
+   Until you add them, the forms open the visitor's email app, addressed to the team.
+
+Content to replace in the HTML:
+
+- **Founder photos**: add images to `assets/team/` and replace the "Photo" placeholders in `about/index.html`
+  (the HTML comment in each card shows the exact tag to use). Also confirm the titles under each name.
+- **Speakers**: `visions/index.html`, section `#speakers`.
+- **Partner logos**: `partners/index.html`, the "Partner logo" boxes.
+- **Official logo**: the header uses a text wordmark. To use the real VISIONS or BEAM logo, put the file in `assets/`
+  and replace the `.brand` link contents in each page's header.
+- **Social share image**: `assets/og-image.svg` is a placeholder. Facebook, iMessage, and LinkedIn previews need a
+  PNG or JPG, so export a 1200×630 `og-image.png` and update the `og:image` tag on each page.
+
+## Preview locally
+
+The pages use folder-style links (`/about/`), so preview with a small local server
+instead of double-clicking the file:
+
+```bash
+cd beam-website
+python -m http.server 8000
+# open http://localhost:8000
+```
+
+## Publish on GitHub Pages
+
+1. Create a new repository on GitHub (for example `beam-website`). Don't add a README.
+2. Push this folder:
+   ```bash
+   git remote add origin https://github.com/<your-account>/beam-website.git
+   git push -u origin main
+   ```
+3. On GitHub: **Settings → Pages → Build and deployment → Source: Deploy from a branch**, then choose
+   **Branch: `main` / `(root)`** and click **Save**.
+4. After a minute or two the site is live at `https://<your-account>.github.io/beam-website/`.
+
+## Connect a custom domain
+
+1. In **Settings → Pages → Custom domain**, enter your domain (for example `www.beamarts.org`) and save.
+   GitHub then adds a `CNAME` file to the repo for you.
+2. At your domain registrar, add these DNS records:
+   - `www` → **CNAME** → `<your-account>.github.io`
+   - apex/root (`@`) → **A** records → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+3. When DNS has updated (this can take up to 24 hours), tick **Enforce HTTPS**.
+
+> The 404 page uses root-relative paths (`/css/...`), so it is styled correctly once the custom domain is live.
+> Every other page works at both the `github.io` address and the custom domain.
+
+## Adding a future event
+
+Each event gets its own tab in the top navigation.
+
+1. Copy the `visions/` folder to a new folder (for example `summit-2028/`) and edit its content.
+2. In **every** page's header, copy the VISIONS `<li>` line in the nav and point it to the new folder.
+   (Search the files for `nav__event` to find them.)
+3. Add the event to the "Events" column in each page's footer.
+
+## Design notes
+
+The design follows the VISIONS 2027 one-pager: deep black backgrounds, blue/violet/crimson light streaks,
+large *Instrument Serif* uppercase headlines, *IBM Plex Sans* body text, *IBM Plex Mono* labels, and the dashed
+rounded "frame" panels from the print layout. Colors and fonts are CSS variables at the top of `css/styles.css`.
+Motion is turned off for visitors who choose reduced motion in their system settings.
