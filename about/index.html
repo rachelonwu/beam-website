@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>About — BEAM</title>
+  <title>About · BEAM</title>
   <meta name="description" content="BEAM (Black Expression Arts & Media) was founded by Black MIT engineering students who share a passion for film, art, technology, and storytelling.">
-  <meta name="theme-color" content="#050507">
+  <meta name="theme-color" content="#030304">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="About — BEAM">
+  <meta property="og:title" content="About · BEAM">
   <meta property="og:description" content="BEAM (Black Expression Arts & Media) was founded by Black MIT engineering students who share a passion for film, art, technology, and storytelling.">
   <meta property="og:image" content="../assets/og-image.svg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/styles.css">
 </head>
 <body>
@@ -22,134 +22,104 @@
 
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="../" aria-label="BEAM home">
-        <span class="brand__mark">BEAM</span>
-        <span class="brand__sub">Black Expression Arts &amp; Media</span>
-      </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <a class="brand" href="../" aria-label="BEAM home">BEAM</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span></button>
       <nav class="nav" id="site-nav" aria-label="Primary">
         <ul class="nav__list">
-          <!-- Each event gets its own tab. To add one, copy the VISIONS line in every page. -->
+          <!-- Each event gets its own tab: copy the VISIONS line on every page to add one. -->
           <li><a href="../about/" aria-current="page">About</a></li>
           <li><a href="../visions/" class="nav__event">VISIONS</a></li>
-          <li><a href="../submit/">Submit a Film</a></li>
+          <li><a href="../submit/">Submit</a></li>
           <li><a href="../partners/">Partners</a></li>
           <li><a href="../contact/">Contact</a></li>
         </ul>
-        <a class="btn btn--primary btn--sm" data-link="tickets" href="https://www.eventbrite.com/">Get tickets <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn--primary btn--sm" data-link="tickets" href="https://www.eventbrite.com/">Tickets <span class="arrow" aria-hidden="true">→</span></a>
       </nav>
     </div>
   </header>
 
   <main id="main">
     <section class="page-hero">
-      <div class="streak" data-streak aria-hidden="true"></div>
-      <div class="wrap">
-        <p class="eyebrow">About</p>
-        <h1 class="display display--xl">About<br>BEAM</h1>
-        <p class="lead">Black Expression Arts &amp; Media was founded by three Black MIT engineering students who share a passion for film, art, technology, and storytelling.</p>
+      <div class="flare" aria-hidden="true"></div>
+      <div class="wrap center intro">
+        <span class="label">About</span>
+        <h1 class="t-1">About <em>BEAM</em></h1>
+        <p class="sub">Founded by three Black MIT engineers who love film, art, technology, and storytelling.</p>
       </div>
     </section>
 
-    <section class="section--tight">
-      <div class="wrap split">
-        <div class="sticky">
-          <p class="eyebrow">Our belief</p>
-          <h2 class="display display--md">A platform,<br><em>and a seat</em><br>at the table.</h2>
-        </div>
-        <div class="reveal">
-          <p class="lead" style="max-width:none">BEAM is built around a simple idea: emerging Black storytellers should not only have a platform to share their work. They should have a place in shaping what storytelling becomes next.</p>
-          <p class="muted">Our work brings together film, art, and emerging technology, and our first signature event, <a href="../visions/">VISIONS Film Festival</a>, puts that idea on screen. It celebrates stories that reflect the breadth, complexity, humor, creativity, and humanity of Black life, and starts a conversation about the tools and platforms that will shape the future of film.</p>
+    <section class="section">
+      <div class="wrap center">
+        <p class="t-2 reveal" style="max-width:18ch;margin:0 auto">Emerging Black storytellers deserve a platform, <em>and a hand in shaping what comes next.</em></p>
+      </div>
+    </section>
+
+    <section class="section section--flush">
+      <div class="wrap">
+        <div class="section__head reveal"><span class="label">Mission</span><h2 class="t-2">Three <em>goals</em></h2></div>
+        <div class="cards cards--3">
+          <article class="glass card reveal reveal-d1">
+            <div class="card__orb" aria-hidden="true"></div>
+            <div><span class="label">01</span><h3 class="t-3" style="margin-top:.75rem">Elevate Black storytelling</h3><p class="body">A platform for emerging filmmakers and stories that reflect the fullness of Black life.</p></div>
+          </article>
+          <article class="glass card reveal reveal-d2">
+            <div class="card__orb" aria-hidden="true"></div>
+            <div><span class="label">02</span><h3 class="t-3" style="margin-top:.75rem">Build a creative community</h3><p class="body">Artists, students, filmmakers, technologists, and audiences, together.</p></div>
+          </article>
+          <article class="glass card reveal reveal-d3">
+            <div class="card__orb" aria-hidden="true"></div>
+            <div><span class="label">03</span><h3 class="t-3" style="margin-top:.75rem">Explore what comes next</h3><p class="body">Access to the ideas, tools, and people shaping the future of film.</p></div>
+          </article>
         </div>
       </div>
     </section>
 
     <section class="section">
-      <div class="wrap">
-        <div class="section__head">
-          <div>
-            <p class="eyebrow">Mission</p>
-            <h2 class="display display--md">What guides us</h2>
-          </div>
+      <div class="wrap split">
+        <div class="sticky reveal">
+          <span class="label" style="display:block;margin-bottom:1.25rem">Why MIT</span>
+          <h2 class="t-2">Built on <em>experimentation.</em></h2>
         </div>
-        <div class="goals">
-        <article class="goal reveal">
-          <div class="goal__n" aria-hidden="true">01</div>
-          <h3>Elevate Black storytelling</h3>
-          <p>Creating a platform for emerging filmmakers and stories that reflect the breadth, complexity, humor, creativity, and humanity of Black life.</p>
-        </article>
-        <article class="goal reveal">
-          <div class="goal__n" aria-hidden="true">02</div>
-          <h3>Build a creative community</h3>
-          <p>Bringing together Black artists, students, filmmakers, technologists, professionals, and audiences from across New England and beyond.</p>
-        </article>
-        <article class="goal reveal">
-          <div class="goal__n" aria-hidden="true">03</div>
-          <h3>Explore what comes next</h3>
-          <p>Giving creators and audiences access to the ideas, tools, and people shaping the future of film, including new forms of distribution and technologies that have yet to become standard creative tools.</p>
-        </article>
-      </div>
-      </div>
-    </section>
-
-    <section class="section" style="padding-top:0">
-      <div class="wrap">
-        <div class="frame frame--solid reveal" style="position:relative;overflow:hidden;isolation:isolate">
-          <div class="streak streak--soft" data-streak aria-hidden="true"></div>
-          <div class="split" style="position:relative;z-index:1">
-            <div>
-              <p class="eyebrow">Why MIT. Why VISIONS.</p>
-              <h2 class="display display--md">Built on<br><em>experimentation.</em></h2>
-            </div>
-            <div>
-              <p>In film and popular culture, MIT has become shorthand for ingenuity, invention, and bold thinking. As Black MIT engineering students who also love film, we began thinking about what that same spirit could mean for storytelling.</p>
-              <p class="muted">MIT is an especially compelling place to connect Black cinema with emerging technology, because it is a community built around experimentation. Here, engineers, designers, researchers, entrepreneurs, artists, and creators continually ask how things might work differently.</p>
-              <p style="font-weight:600;margin:0">VISIONS brings that mindset to the world of film.</p>
-            </div>
-          </div>
+        <div class="reveal" style="display:grid;gap:1.25rem;padding-top:.5rem">
+          <p class="sub" style="max-width:none;color:var(--ink)">MIT is shorthand for ingenuity, invention, and bold thinking. We asked what that spirit could mean for storytelling.</p>
+          <p class="body">It's a community of engineers, designers, researchers, entrepreneurs, artists, and creators who keep asking how things might work differently. That makes it the right place to connect Black cinema with emerging technology.</p>
         </div>
       </div>
     </section>
 
-    <section class="section" style="padding-top:0">
+    <section class="section section--flush">
       <div class="wrap">
-        <div class="section__head">
-          <div>
-            <p class="eyebrow">The team</p>
-            <h2 class="display display--md">Founders</h2>
-          </div>
-          <p class="muted">Three engineers with a love of film, art, and storytelling.</p>
-        </div>
-        <div class="grid-3">
-          <article class="person reveal">
-            <div class="person__photo"><!-- Replace with: <img src="../assets/team/michael.jpg" alt="Michael Ewing"> -->Photo</div>
+        <div class="section__head reveal"><span class="label">The team</span><h2 class="t-2">Founders</h2></div>
+        <div class="cards cards--3">
+          <article class="person reveal reveal-d1">
+            <div class="person__photo"><span class="label">Photo</span><!-- Replace with <img src="../assets/team/michael.jpg" alt="Michael Ewing"> --></div>
             <h3>Michael Ewing</h3>
-            <p>Co-founder · MIT Engineering</p>
+            <p>Co-founder</p>
             <a href="mailto:meewing@mit.edu">meewing@mit.edu</a>
           </article>
-          <article class="person reveal">
-            <div class="person__photo"><!-- Replace with: <img src="../assets/team/henry.jpg" alt="Henry Marshall"> -->Photo</div>
+          <article class="person reveal reveal-d2">
+            <div class="person__photo"><span class="label">Photo</span><!-- Replace with <img src="../assets/team/henry.jpg" alt="Henry Marshall"> --></div>
             <h3>Henry Marshall</h3>
-            <p>Co-founder · MIT Engineering</p>
+            <p>Co-founder</p>
             <a href="mailto:hmarsh@mit.edu">hmarsh@mit.edu</a>
           </article>
-          <article class="person reveal">
-            <div class="person__photo"><!-- Replace with: <img src="../assets/team/david.jpg" alt="David Sanwo"> -->Photo</div>
+          <article class="person reveal reveal-d3">
+            <div class="person__photo"><span class="label">Photo</span><!-- Replace with <img src="../assets/team/david.jpg" alt="David Sanwo"> --></div>
             <h3>David Sanwo</h3>
-            <p>Co-founder · MIT Engineering</p>
+            <p>Co-founder</p>
             <a href="mailto:dasanwo@mit.edu">dasanwo@mit.edu</a>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="cta-band">
-      <div class="streak streak--soft streak--right" data-streak aria-hidden="true"></div>
-      <div class="wrap">
-        <h2 class="display display--lg">Be part of<br><em>what's next.</em></h2>
+    <section class="cta">
+      <div class="prism " aria-hidden="true"><span class="prism__beam"></span><span class="prism__beam"></span><span class="prism__beam"></span><span class="prism__beam"></span></div>
+      <div class="wrap center reveal">
+        <h2 class="t-1">Be part of<br><em>what's next.</em></h2>
         <div class="btn-row">
           <a class="btn btn--primary" href="../visions/">Explore VISIONS <span class="arrow" aria-hidden="true">→</span></a>
-          <a class="btn btn--ghost" href="../contact/">Contact us</a>
+          <a class="btn btn--glass" href="../contact/">Contact us</a>
         </div>
       </div>
     </section>
@@ -157,38 +127,21 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <div class="footer__grid">
-        <div>
-          <p class="footer__big">BEAM</p>
-          <p>Black Expression Arts &amp; Media. Founded by Black MIT engineering students who share a passion for film, art, technology, and storytelling.</p>
-        </div>
-        <div>
-          <p class="footer__title">Explore</p>
-          <ul class="footer__list">
-            <li><a href="../about/">About BEAM</a></li>
-            <li><a href="../submit/">Submit a Film</a></li>
-            <li><a href="../partners/">Partners</a></li>
-            <li><a href="../contact/">Contact</a></li>
-          </ul>
-        </div>
-        <div>
-          <p class="footer__title">Events</p>
-          <ul class="footer__list">
-            <li><a href="../visions/">VISIONS Film Festival 2027</a></li>
-            <li><a data-link="tickets" href="https://www.eventbrite.com/">Tickets on Eventbrite ↗</a></li>
-          </ul>
-        </div>
-        <div>
-          <p class="footer__title">Follow</p>
-          <ul class="footer__list">
-            <li><a data-link="instagram" href="https://www.instagram.com/blackexpressionartsmedia/">Instagram ↗</a></li>
-            <li><a href="../contact/">Get in touch</a></li>
-          </ul>
-        </div>
+      <div class="footer__top">
+        <p class="body" style="max-width:30ch">Black Expression Arts &amp; Media.<br>Cambridge, Massachusetts.</p>
+        <ul class="footer__nav">
+          <li><a href="../about/">About</a></li>
+          <li><a href="../visions/">VISIONS 2027</a></li>
+          <li><a href="../submit/">Submit a film</a></li>
+          <li><a href="../partners/">Partners</a></li>
+          <li><a href="../contact/">Contact</a></li>
+          <li><a data-link="instagram" href="https://www.instagram.com/blackexpressionartsmedia/">Instagram ↗</a></li>
+        </ul>
       </div>
+      <p class="footer__word" aria-hidden="true">BEAM</p>
       <div class="footer__bottom">
-        <span>© <span data-year>2026</span> Black Expression Arts &amp; Media (BEAM)</span>
-        <span>Cambridge, Massachusetts</span>
+        <span>© <span data-year>2026</span> Black Expression Arts &amp; Media</span>
+        <span>@blackexpressionartsmedia</span>
       </div>
     </div>
   </footer>

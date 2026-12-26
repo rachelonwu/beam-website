@@ -36,8 +36,8 @@ Content to replace in the HTML:
   (the HTML comment in each card shows the exact tag to use). Also confirm the titles under each name.
 - **Speakers**: `visions/index.html`, section `#speakers`.
 - **Partner logos**: `partners/index.html`, the "Partner logo" boxes.
-- **Official logo**: the header uses a text wordmark. To use the real VISIONS or BEAM logo, put the file in `assets/`
-  and replace the `.brand` link contents in each page's header.
+- **BEAM logo**: the header uses a text wordmark. If BEAM has a logo file, put it in `assets/logos/` and replace the
+  `.brand` link contents in each page's header.
 - **Social share image**: `assets/og-image.svg` is a placeholder. Facebook, iMessage, and LinkedIn previews need a
   PNG or JPG, so export a 1200×630 `og-image.png` and update the `og:image` tag on each page.
 
@@ -87,7 +87,15 @@ Each event gets its own tab in the top navigation.
 
 ## Design notes
 
-The design follows the VISIONS 2027 one-pager: deep black backgrounds, blue/violet/crimson light streaks,
-large *Instrument Serif* uppercase headlines, *IBM Plex Sans* body text, *IBM Plex Mono* labels, and the dashed
-rounded "frame" panels from the print layout. Colors and fonts are CSS variables at the top of `css/styles.css`.
-Motion is turned off for visitors who choose reduced motion in their system settings.
+Minimal and futuristic, based on the team's Pinterest board: black space, prismatic light streaks, a spectrum palette
+from crimson through amber and cyan to violet, and frosted-glass panels. Titles lead and body copy stays short.
+
+- **Type:** *Geist* for headlines and text, *Instrument Serif* italic for accent words, and *Geist Mono* for small labels.
+- **Home scroll story:** the "fluid glass" section is a WebGL shader in `js/main.js` (`fluidGlass`). Scroll progress
+  drives the liquid, the fluted-glass ribs, and the color, while the four mission statements change one at a time.
+  The statements are plain HTML in `index.html` (`.story-step`), so you can edit or add them there.
+  Browsers without WebGL get a soft gradient instead.
+- **VISIONS logo:** `assets/logos/visions-logo.png` was taken from the 2-pager and upscaled.
+  Replace it with the original vector (SVG) file when you have it, keeping the same filename.
+- **Motion:** visitors who choose reduced motion in their system settings get no animation.
+- Colors and fonts are CSS variables at the top of `css/styles.css`.
