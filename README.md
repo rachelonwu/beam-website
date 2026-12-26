@@ -90,9 +90,8 @@ from crimson through amber and cyan to violet, and frosted-glass panels. Titles 
 
 - **Type:** *Geist* for headlines and text, and *Instrument Serif* italic for accent words.
 - **Home scroll story:** the liquid glass section is a WebGL shader in `js/main.js` (`liquid glass`), modeled on the
-  dimensional glass of Apple's newer icons: a clear, thick glass body that bends the light behind it, with bright
-  rim highlights.
-  The light behind the glass is the same prismatic beam as the hero streaks (`prism()` in the shader). As you scroll it moves from one drop, to a rising drop, to three drops, and
+  dimensional glass of Apple's newer icons: a thick glass bubble filled with flowing colour in the site's spectrum,
+  deeper in the middle (so text stays readable) and luminous at the rim, on a plain black background. As you scroll it moves from one drop, to a rising drop, to three drops, and
   back to one larger form, while the four mission statements change one at a time. The statements are plain HTML in
   `index.html` (`.story-step`). Browsers without WebGL get a static glass orb instead.
 - **No small text:** nothing on the site goes below about 16px. Please don't add small uppercase labels.

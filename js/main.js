@@ -95,29 +95,39 @@ window.addEventListener("resize", onScroll);
     uniform vec2 u_mouse;
 
     // Liquid glass, after the dimensional glass of Apple's newer icons:
-    // a thick, clear, morphing body that refracts the light behind it,
-    // with bright specular rims and a touch of chromatic dispersion.
+    // a thick glass body filled with flowing colour, with bright specular rims,
+    // slight chromatic dispersion at the edges, and a soft glow around it.
 
     float smin(float a, float b, float k){
       float h = clamp(0.5 + 0.5*(b - a)/k, 0.0, 1.0);
       return mix(b, a, h) - k*h*(1.0 - h);
     }
     float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+    float noise(vec2 p){
+      vec2 i = floor(p), f = fract(p);
+      vec2 u = f*f*(3.0 - 2.0*f);
+      return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x), u.y);
+    }
+    float fbm(vec2 p){
+      float v = 0.0, a = 0.5;
+      for (int i = 0; i < 4; i++){ v += a*noise(p); p = p*2.03 + 11.7; a *= 0.5; }
+      return v;
+    }
 
     // the glass shape: drops that merge, rise, split into three, and reunite as you scroll
-    float shape(vec2 p, float s, float t, float sc){
+    float shape(vec2 p, float s, float t){
       float rise   = smoothstep(0.18, 0.40, s) * (1.0 - smoothstep(0.42, 0.58, s));
       float spread = smoothstep(0.42, 0.62, s) * (1.0 - smoothstep(0.80, 0.97, s));
       float grow   = smoothstep(0.80, 1.0, s);
       vec2 q = p - u_mouse*0.025;
       q.y = q.y / (1.0 + 0.42*rise) - 0.03*rise;
-      float r = (0.28 - 0.11*spread + 0.07*grow) * mix(0.72, 1.0, sc);
+      float r = 0.30 - 0.12*spread + 0.06*grow;
       float a = t*0.35 + s*4.0;
       float d = 1e5;
       for (int i = 0; i < 3; i++){
         float fi = float(i);
         float ang = a + fi*2.0944;
-        vec2 c = vec2(cos(ang), sin(ang)) * (0.36*spread*sc + 0.035);
+        vec2 c = vec2(cos(ang), sin(ang)) * (0.36*spread + 0.035);
         float ri = r * (1.0 + 0.05*sin(t*1.3 + fi*2.1));
         d = smin(d, length(q - c) - ri, 0.16);
       }
@@ -125,84 +135,76 @@ window.addEventListener("resize", onScroll);
       return d;
     }
 
-    // the site's prismatic beam (same stops as the hero light streaks)
-    vec3 prism(float x){
-      vec3 c = vec3(0.0);
-      c = mix(c, vec3(0.77, 0.09, 0.16), smoothstep(0.00, 0.22, x));   // crimson
-      c = mix(c, vec3(1.00, 0.35, 0.16), smoothstep(0.22, 0.34, x));   // orange
-      c = mix(c, vec3(1.00, 0.69, 0.18), smoothstep(0.34, 0.44, x));   // amber
-      c = mix(c, vec3(1.00, 0.96, 0.92), smoothstep(0.44, 0.50, x));   // warm white
-      c = mix(c, vec3(0.21, 0.79, 1.00), smoothstep(0.50, 0.58, x));   // cyan
-      c = mix(c, vec3(0.18, 0.30, 1.00), smoothstep(0.58, 0.70, x));   // blue
-      c = mix(c, vec3(0.48, 0.17, 1.00), smoothstep(0.70, 0.82, x));   // violet
-      c = mix(c, vec3(0.0),              smoothstep(0.82, 1.00, x));
+    // the site's spectrum as a seamless loop (no white band, so the fill stays rich)
+    vec3 spectrum(float x){
+      x = fract(x) * 6.0;
+      vec3 c0 = vec3(0.77, 0.09, 0.16);   // crimson
+      vec3 c1 = vec3(1.00, 0.35, 0.16);   // orange
+      vec3 c2 = vec3(1.00, 0.69, 0.18);   // amber
+      vec3 c3 = vec3(0.21, 0.79, 1.00);   // cyan
+      vec3 c4 = vec3(0.18, 0.30, 1.00);   // blue
+      vec3 c5 = vec3(0.48, 0.17, 1.00);   // violet
+      vec3 c = mix(c0, c1, smoothstep(0.0, 1.0, x));
+      c = mix(c, c2, smoothstep(1.0, 2.0, x));
+      c = mix(c, c3, smoothstep(2.0, 3.0, x));
+      c = mix(c, c4, smoothstep(3.0, 4.0, x));
+      c = mix(c, c5, smoothstep(4.0, 5.0, x));
+      c = mix(c, c0, smoothstep(5.0, 6.0, x));
       return c;
     }
-    vec3 beam(float u, float center, float width){
-      return prism(clamp((u - center) / width + 0.5, 0.0, 1.0));
-    }
 
-    // light behind the glass: diagonal prismatic beams that sweep across as you scroll
-    vec3 scene(vec2 p, float t, float s){
-      vec2 dir = vec2(0.883, -0.469);                                   // ~28deg, matching the hero streaks
-      float u = dot(p, dir);
-      float v = dot(p, vec2(-dir.y, dir.x));
-      u += 0.025*sin(v*3.0 + t*0.8);                                    // slight liquid shimmer
-      // At s = 0 the beams sit where the hero's streaks leave the screen, so the light
-      // reads as one continuous set of beams; scrolling then sweeps them through the glass.
-      float sweep = mix(-0.32, 0.62, s);
-      vec3 col = vec3(0.010, 0.010, 0.014);
-      col += beam(u, sweep + 0.03*sin(t*0.5),          0.36) * 0.70;    // wide, soft
-      col += beam(u, sweep + 0.105 + 0.02*sin(t*0.7),  0.10) * 0.90;    // medium
-      col += beam(u, sweep + 0.20 + 0.015*cos(t*0.6),  0.035) * 0.85;   // thin, sharp
-      col += beam(u, sweep - 0.30 + 0.03*cos(t*0.4),   0.26) * 0.25;    // faint companion
-      return col;
+    // flowing liquid colour inside the glass
+    vec3 fill(vec2 q, float t, float s){
+      vec2 w = q*1.5;
+      w += 0.6*vec2(fbm(w + t*0.12), fbm(w - t*0.10 + 4.3));
+      float x = dot(q, vec2(0.883, 0.469))*0.55 + fbm(w*1.2)*0.55 + s*0.9 + t*0.015;
+      return spectrum(x);
     }
 
     void main(){
       float m = min(u_res.y, u_res.x * 0.95);                  // size to width on portrait screens
       vec2 p = (gl_FragCoord.xy - 0.5*u_res) / m;
-      float sc = 1.0;
       float s = u_scroll;
       float t = u_time*0.6;
       float px = 1.0 / m;
 
-      float d = shape(p, s, t, sc);
+      float d = shape(p, s, t);
       vec2 e = vec2(2.0*px, 0.0);
-      vec2 grad = vec2(shape(p + e.xy, s, t, sc) - shape(p - e.xy, s, t, sc),
-                       shape(p + e.yx, s, t, sc) - shape(p - e.yx, s, t, sc));
+      vec2 grad = vec2(shape(p + e.xy, s, t) - shape(p - e.xy, s, t),
+                       shape(p + e.yx, s, t) - shape(p - e.yx, s, t));
       vec2 n = normalize(grad + 1e-6);
 
-      // outside: background with a soft contact shadow
-      vec3 outside = scene(p, t, s) * (1.0 - 0.45*exp(-max(d, 0.0)*14.0));
-
-      // inside: thick lens with a rounded bevel
-      float bevel = 0.11;
+      // thick lens with a rounded bevel
+      float bevel = 0.12;
       float depth = clamp(-d / bevel, 0.0, 1.0);
       float h = sqrt(1.0 - (1.0 - depth)*(1.0 - depth));
       float edge = 1.0 - h;
-      vec2 refr = n * pow(edge, 1.5) * 0.34;                    // edges pull in the colour around the glass
-      vec2 base = p * 0.86;                                      // gentle magnification
+      vec2 refr = n * pow(edge, 1.5) * 0.10;
+
       vec3 inside;
-      inside.r = scene(base + refr*1.10, t, s).r;
-      inside.g = scene(base + refr,       t, s).g;
-      inside.b = scene(base + refr*0.90, t, s).b;
-      inside = inside * 1.12 + vec3(0.02, 0.02, 0.03);
+      inside.r = fill(p + refr*1.25, t, s).r;
+      inside.g = fill(p + refr,       t, s).g;
+      inside.b = fill(p + refr*0.75, t, s).b;
+      // deeper in the middle, luminous toward the rim: keeps the text readable
+      inside *= 0.40 + 0.50*pow(edge, 0.8);
 
       vec2 L = normalize(vec2(-0.55, 0.85) + u_mouse*0.25);
       float rim   = pow(edge, 3.5);
       float spec  = pow(max(dot(n, L), 0.0), 3.0) * rim;
       float spec2 = pow(max(dot(n, -L), 0.0), 3.0) * rim;
-      inside += vec3(1.0) * spec * 1.7;                          // bright lit edge
-      inside += vec3(0.95, 0.82, 1.0) * spec2 * 0.5;             // soft bounce light
-      inside += rim * 0.05;
-      inside *= 1.0 - 0.3*edge * max(dot(n, -L), 0.0);          // inner shading along the far edge
+      inside += vec3(1.0) * spec * 1.4;                          // bright lit edge
+      inside += vec3(1.0, 0.9, 1.0) * spec2 * 0.35;              // soft bounce light
+      inside += vec3(1.0) * rim * 0.04;
+
+      // outside: near-black, with a soft glow of the glass's own colour
+      vec3 halo = fill(p - n*0.05, t, s);
+      vec3 outside = vec3(0.010, 0.010, 0.014) + halo * exp(-max(d, 0.0)*7.0) * 0.22;
 
       float inMask = smoothstep(px*1.5, -px*1.5, d);
       vec3 col = mix(outside, inside, inMask);
-      col += vec3(1.0) * smoothstep(px*2.0, 0.0, abs(d)) * 0.5;      // crisp outline
+      col += vec3(1.0) * smoothstep(px*2.0, 0.0, abs(d)) * 0.4;      // crisp outline
 
-      col *= smoothstep(1.4, 0.3, length(p));
+      col *= smoothstep(1.5, 0.35, length(p));
       col += (hash(gl_FragCoord.xy + fract(u_time)) - 0.5) * 0.03;
       gl_FragColor = vec4(col, 1.0);
     }
