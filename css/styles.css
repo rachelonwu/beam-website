@@ -131,7 +131,7 @@ body::after { /* grain */
 /* ---------- prismatic streaks (hero) ---------- */
 .prism {
   position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0;
-  -webkit-mask-image: linear-gradient(transparent 0, #000 22%); mask-image: linear-gradient(transparent 0, #000 22%);
+  -webkit-mask-image: linear-gradient(transparent 0, #000 22%, #000 62%, transparent 100%); mask-image: linear-gradient(transparent 0, #000 22%, #000 62%, transparent 100%);
 }
 .prism__beam {
   position: absolute; top: -50%; height: 200%; mix-blend-mode: screen; border-radius: 50%;
@@ -191,7 +191,7 @@ body::after { /* grain */
 .has-webgl .glass-story__fallback { display: none; }
 .glass-story__stage::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(var(--bg), transparent 12%, transparent 88%, var(--bg));
+  background: linear-gradient(var(--bg), rgba(3,3,4,.6) 8%, transparent 24%, transparent 86%, var(--bg));
 }
 .story-step {
   position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; text-align: center; padding: 0 var(--gutter);

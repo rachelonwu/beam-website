@@ -148,12 +148,14 @@ window.addEventListener("resize", onScroll);
       float u = dot(p, dir);
       float v = dot(p, vec2(-dir.y, dir.x));
       u += 0.025*sin(v*3.0 + t*0.8);                                    // slight liquid shimmer
-      float sweep = mix(0.55, -0.55, s);
+      // At s = 0 the beams sit where the hero's streaks leave the screen, so the light
+      // reads as one continuous set of beams; scrolling then sweeps them through the glass.
+      float sweep = mix(-0.32, 0.62, s);
       vec3 col = vec3(0.010, 0.010, 0.014);
-      col += beam(u, sweep + 0.06*sin(t*0.5),          0.60) * 0.55;    // wide, soft
-      col += beam(u, sweep + 0.30 + 0.04*sin(t*0.7),   0.16) * 0.85;    // medium
-      col += beam(u, sweep + 0.44 + 0.03*cos(t*0.6),   0.05) * 0.80;    // thin, sharp
-      col += beam(u, sweep - 0.42 + 0.05*cos(t*0.4),   0.30) * 0.30;    // faint companion
+      col += beam(u, sweep + 0.03*sin(t*0.5),          0.36) * 0.70;    // wide, soft
+      col += beam(u, sweep + 0.105 + 0.02*sin(t*0.7),  0.10) * 0.90;    // medium
+      col += beam(u, sweep + 0.20 + 0.015*cos(t*0.6),  0.035) * 0.85;   // thin, sharp
+      col += beam(u, sweep - 0.30 + 0.03*cos(t*0.4),   0.26) * 0.25;    // faint companion
       return col;
     }
 
