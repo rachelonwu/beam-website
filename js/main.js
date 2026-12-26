@@ -78,7 +78,7 @@ onScroll();
 window.addEventListener("scroll", onScroll, { passive: true });
 window.addEventListener("resize", onScroll);
 
-/* ---------- fluid glass (WebGL) ---------- */
+/* ---------- liquid glass (WebGL) ---------- */
 (function fluidGlass() {
   const canvas = document.querySelector("[data-glass]");
   if (!canvas) return;
@@ -94,68 +94,101 @@ window.addEventListener("resize", onScroll);
     uniform float u_scroll;
     uniform vec2 u_mouse;
 
+    // Liquid glass, after the dimensional glass of Apple's newer icons:
+    // a thick, clear, morphing body that refracts the light behind it,
+    // with bright specular rims and a touch of chromatic dispersion.
+
+    float smin(float a, float b, float k){
+      float h = clamp(0.5 + 0.5*(b - a)/k, 0.0, 1.0);
+      return mix(b, a, h) - k*h*(1.0 - h);
+    }
     float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-    float noise(vec2 p){
-      vec2 i = floor(p), f = fract(p);
-      vec2 u = f*f*(3.0-2.0*f);
-      return mix(mix(hash(i), hash(i+vec2(1,0)), u.x), mix(hash(i+vec2(0,1)), hash(i+vec2(1,1)), u.x), u.y);
+
+    // the glass shape: drops that merge, rise, split into three, and reunite as you scroll
+    float shape(vec2 p, float s, float t, float sc){
+      float rise   = smoothstep(0.18, 0.40, s) * (1.0 - smoothstep(0.42, 0.58, s));
+      float spread = smoothstep(0.42, 0.62, s) * (1.0 - smoothstep(0.80, 0.97, s));
+      float grow   = smoothstep(0.80, 1.0, s);
+      vec2 q = p - u_mouse*0.025;
+      q.y = q.y / (1.0 + 0.42*rise) - 0.03*rise;
+      float r = (0.28 - 0.11*spread + 0.07*grow) * mix(0.72, 1.0, sc);
+      float a = t*0.35 + s*4.0;
+      float d = 1e5;
+      for (int i = 0; i < 3; i++){
+        float fi = float(i);
+        float ang = a + fi*2.0944;
+        vec2 c = vec2(cos(ang), sin(ang)) * (0.36*spread*sc + 0.035);
+        float ri = r * (1.0 + 0.05*sin(t*1.3 + fi*2.1));
+        d = smin(d, length(q - c) - ri, 0.16);
+      }
+      d += 0.012*sin(q.x*9.0 + t*1.1) * sin(q.y*8.0 - t*0.9);   // surface wobble
+      return d;
     }
-    float fbm(vec2 p){
-      float v = 0.0, a = 0.5;
-      for (int i = 0; i < 5; i++){ v += a*noise(p); p = p*2.02 + 17.3; a *= 0.5; }
-      return v;
+
+    // light behind the glass: brand-tone glows with faint structure
+    vec3 scene(vec2 p, float t, float s){
+      vec3 col = vec3(0.010, 0.010, 0.016);
+      vec2 g1 = vec2(-0.55 + 0.10*sin(t*0.6), 0.24 + 0.10*cos(t*0.5 + s*3.0));
+      vec2 g2 = vec2( 0.55 + 0.08*cos(t*0.4), -0.16 + 0.12*sin(t*0.7 + s*2.0));
+      vec2 g3 = vec2( 0.05 + 0.35*sin(t*0.3 + s*4.0), -0.50);
+      vec2 g4 = vec2( 0.30 - 0.30*s, 0.44);
+      col += vec3(0.86, 0.07, 0.20) * exp(-dot(p-g1, p-g1) * 7.0) * 0.75;   // crimson
+      col += vec3(0.48, 0.18, 1.00) * exp(-dot(p-g2, p-g2) * 7.5) * 0.75;   // violet
+      col += vec3(0.16, 0.32, 1.00) * exp(-dot(p-g3, p-g3) * 8.0) * 0.70;   // blue
+      col += vec3(1.00, 0.42, 0.30) * exp(-dot(p-g4, p-g4) * 18.0) * 0.40;  // warm accent
+      float lines = smoothstep(0.985, 1.0, 0.5 + 0.5*sin((p.x*0.8 + p.y)*34.0));
+      col += lines * 0.035;
+      return col;
     }
-    // crimson -> orange -> amber -> warm white -> cyan -> blue -> violet -> crimson
-    vec3 spectrum(float x){
-      x = fract(x);
-      vec3 c0 = vec3(0.77,0.05,0.13), c1 = vec3(1.0,0.36,0.12), c2 = vec3(1.0,0.70,0.22),
-           c3 = vec3(1.0,0.93,0.84), c4 = vec3(0.24,0.80,1.0), c5 = vec3(0.16,0.28,1.0), c6 = vec3(0.45,0.18,1.0);
-      float s = x*7.0;
-      vec3 c = mix(c0,c1,clamp(s,0.0,1.0));
-      c = mix(c,c2,clamp(s-1.0,0.0,1.0));
-      c = mix(c,c3,clamp(s-2.0,0.0,1.0));
-      c = mix(c,c4,clamp(s-3.0,0.0,1.0));
-      c = mix(c,c5,clamp(s-4.0,0.0,1.0));
-      c = mix(c,c6,clamp(s-5.0,0.0,1.0));
-      c = mix(c,c0,clamp(s-6.0,0.0,1.0));
-      return c;
-    }
+
     void main(){
-      vec2 p = (gl_FragCoord.xy - 0.5*u_res) / u_res.y;
+      float m = min(u_res.y, u_res.x * 0.95);                  // size to width on portrait screens
+      vec2 p = (gl_FragCoord.xy - 0.5*u_res) / m;
+      float sc = 1.0;
       float s = u_scroll;
-      float t = u_time*0.05 + s*2.2;
+      float t = u_time*0.6;
+      float px = 1.0 / m;
 
-      // fluted glass: vertical ribs that refract (and mirror) the light behind them
-      float ribs = mix(7.0, 18.0, smoothstep(0.0, 1.0, s));
-      float glassAmt = 0.35 + 0.65*smoothstep(0.05, 0.4, s);
-      float cell = (p.x + 0.02*sin(t)) * ribs;
-      float f = fract(cell) - 0.5;
-      vec2 q = p;
-      q.x = mix(p.x, (floor(cell) + 0.5)/ribs - f*(1.6/ribs), glassAmt);
+      float d = shape(p, s, t, sc);
+      vec2 e = vec2(2.0*px, 0.0);
+      vec2 grad = vec2(shape(p + e.xy, s, t, sc) - shape(p - e.xy, s, t, sc),
+                       shape(p + e.yx, s, t, sc) - shape(p - e.yx, s, t, sc));
+      vec2 n = normalize(grad + 1e-6);
 
-      // flowing liquid field
-      vec2 w = q*1.25 + u_mouse*0.08;
-      w += 0.55*vec2(fbm(w + t), fbm(w - t + 3.7));
-      float n = fbm(w*1.15 + vec2(0.0, s*1.4));
+      // outside: background with a soft contact shadow
+      vec3 outside = scene(p, t, s) * (1.0 - 0.45*exp(-max(d, 0.0)*14.0));
 
-      // soft glowing slab that travels as you scroll
-      vec2 c = vec2(mix(-0.32, 0.32, s) + 0.06*sin(t*1.7), 0.04*cos(t*1.3));
-      float d = length((q - c) * vec2(mix(1.5, 1.05, s), 0.85));
-      float mask = smoothstep(0.82, 0.0, d + 0.32*(n - 0.5));
+      // inside: thick lens with a rounded bevel
+      float bevel = 0.11;
+      float depth = clamp(-d / bevel, 0.0, 1.0);
+      float h = sqrt(1.0 - (1.0 - depth)*(1.0 - depth));
+      float edge = 1.0 - h;
+      vec2 refr = n * pow(edge, 1.5) * 0.34;                    // edges pull in the colour around the glass
+      vec2 base = p * 0.86;                                      // gentle magnification
+      vec3 inside;
+      inside.r = scene(base + refr*1.10, t, s).r;
+      inside.g = scene(base + refr,       t, s).g;
+      inside.b = scene(base + refr*0.90, t, s).b;
+      inside = inside * 1.12 + vec3(0.02, 0.02, 0.03);
 
-      float hue = q.x*0.85 + n*0.55 + s*0.55 + 0.05;
-      vec3 col = spectrum(hue) * mask * 1.05;
-      col += vec3(1.0, 0.96, 0.92) * pow(mask, 5.0) * 0.28;          // hot core
+      vec2 L = normalize(vec2(-0.55, 0.85) + u_mouse*0.25);
+      float rim   = pow(edge, 3.5);
+      float spec  = pow(max(dot(n, L), 0.0), 3.0) * rim;
+      float spec2 = pow(max(dot(n, -L), 0.0), 3.0) * rim;
+      inside += vec3(1.0) * spec * 1.7;                          // bright lit edge
+      inside += vec3(0.95, 0.82, 1.0) * spec2 * 0.5;             // soft bounce light
+      inside += rim * 0.05;
+      inside *= 1.0 - 0.3*edge * max(dot(n, -L), 0.0);          // inner shading along the far edge
 
-      // rib edges catch the light
-      float edge = smoothstep(0.40, 0.5, abs(f));
-      col += edge * glassAmt * (0.10*mask + 0.012);
-      col *= 1.0 - 0.18*glassAmt*smoothstep(0.0, 0.5, abs(f));        // subtle shading inside each rib
+      float inMask = smoothstep(px*1.5, -px*1.5, d);
+      vec3 col = mix(outside, inside, inMask);
+      col += vec3(1.0) * smoothstep(px*2.0, 0.0, abs(d)) * 0.5;      // crisp outline
 
-      col *= smoothstep(1.35, 0.25, length(p));                        // vignette
-      col += (hash(gl_FragCoord.xy + fract(u_time)) - 0.5) * 0.035;    // grain
+      col *= smoothstep(1.4, 0.3, length(p));
+      col += (hash(gl_FragCoord.xy + fract(u_time)) - 0.5) * 0.03;
       gl_FragColor = vec4(col, 1.0);
-    }`;
+    }
+    `;
 
   const compile = (type, src) => {
     const sh = gl.createShader(type);
@@ -190,7 +223,7 @@ window.addEventListener("resize", onScroll);
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h); }
   };
 
-  let smooth = storyProgress, mx = 0, my = 0, tmx = 0, tmy = 0, visible = false, raf = 0;
+  let smooth = storyProgress, mx = 0, my = 0, tmx = 0, tmy = 0, visible = false, raf = 0, last = 0;
   const start = performance.now();
   window.addEventListener("pointermove", (e) => {
     tmx = (e.clientX / window.innerWidth - 0.5) * 2;
@@ -199,8 +232,11 @@ window.addEventListener("resize", onScroll);
 
   const frame = (now) => {
     resize();
-    smooth += (storyProgress - smooth) * 0.08;      // eased, liquid-feeling scroll
-    mx += (tmx - mx) * 0.05; my += (tmy - my) * 0.05;
+    const dt = Math.min(0.1, last ? (now - last) / 1000 : 0.016);
+    last = now;
+    const k = 1 - Math.exp(-dt * 4.5);              // frame-rate independent easing
+    smooth += (storyProgress - smooth) * k;
+    mx += (tmx - mx) * k * 0.6; my += (tmy - my) * k * 0.6;
     gl.uniform2f(U.res, canvas.width, canvas.height);
     gl.uniform1f(U.time, reduceMotion ? 0 : (now - start) / 1000);
     gl.uniform1f(U.scroll, smooth);
@@ -212,6 +248,7 @@ window.addEventListener("resize", onScroll);
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     cancelAnimationFrame(raf);
+    last = 0;
     if (visible) raf = requestAnimationFrame(frame);
   }).observe(canvas);
 })();

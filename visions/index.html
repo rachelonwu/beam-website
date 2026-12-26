@@ -14,7 +14,7 @@
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/styles.css">
 </head>
 <body>
@@ -27,11 +27,11 @@
       <nav class="nav" id="site-nav" aria-label="Primary">
         <ul class="nav__list">
           <!-- Each event gets its own tab: copy the VISIONS line on every page to add one. -->
-          <li><a href="../about/">About</a></li>
-          <li><a href="../visions/" class="nav__event" aria-current="page">VISIONS</a></li>
+          <li><a href="../visions/" aria-current="page">VISIONS</a></li>
           <li><a href="../submit/">Submit</a></li>
           <li><a href="../partners/">Partners</a></li>
           <li><a href="../contact/">Contact</a></li>
+          <li><a href="../about/">About</a></li>
         </ul>
         <a class="btn btn--primary btn--sm" data-link="tickets" href="https://www.eventbrite.com/">Tickets <span class="arrow" aria-hidden="true">→</span></a>
       </nav>
@@ -42,13 +42,12 @@
     <section class="hero">
       <div class="prism " aria-hidden="true"><span class="prism__beam"></span><span class="prism__beam"></span><span class="prism__beam"></span><span class="prism__beam"></span></div>
       <div class="wrap center intro">
-        <span class="label">BEAM presents · Inaugural edition</span>
         <h1><img class="visions-logo" src="../assets/logos/visions-logo.png" width="1784" height="760" alt="VISIONS Film Festival"></h1>
         <p class="sub">Ten short films from emerging Black filmmakers. One night.</p>
         <ul class="meta">
-          <li><span class="label">Date</span><strong>Feb 27, 2027</strong></li>
-          <li><span class="label">Time</span><strong>4:30 – 11 PM</strong></li>
-          <li><span class="label">Venue</span><strong>Wong Auditorium, MIT</strong></li>
+          <li>Feb 27, 2027</li>
+          <li>4:30 – 11 PM</li>
+          <li>Wong Auditorium, MIT</li>
         </ul>
         <div class="btn-row">
           <a class="btn btn--primary" data-link="tickets" href="https://www.eventbrite.com/">Get tickets <span class="arrow" aria-hidden="true">→</span></a>
@@ -59,34 +58,34 @@
 
     <section class="section section--flush center">
       <div class="wrap reveal">
-        <span class="label">Doors open in</span>
+        <p class="sub">Doors open in</p>
         <ul class="countdown" data-countdown aria-label="Time until VISIONS begins">
-          <li><span class="num" data-d>—</span><span class="label">Days</span></li>
-          <li><span class="num" data-h>—</span><span class="label">Hours</span></li>
-          <li><span class="num" data-m>—</span><span class="label">Min</span></li>
-          <li><span class="num" data-s>—</span><span class="label">Sec</span></li>
+          <li><span class="num" data-d>—</span><span class="unit">days</span></li>
+          <li><span class="num" data-h>—</span><span class="unit">hours</span></li>
+          <li><span class="num" data-m>—</span><span class="unit">minutes</span></li>
+          <li><span class="num" data-s>—</span><span class="unit">seconds</span></li>
         </ul>
       </div>
     </section>
 
     <section class="section" id="program">
       <div class="wrap">
-        <div class="section__head reveal"><span class="label">The experience</span><h2 class="t-2">One night, <em>four moments.</em></h2></div>
+        <div class="section__head reveal"><h2 class="t-2">One night, <em>four moments.</em></h2></div>
         <div class="cards">
           <article class="glass card reveal reveal-d0">
-            <span class="label">4:30 PM</span>
+            <p class="card__when">4:30 PM</p>
             <div><h3 class="t-3">Red Carpet</h3><p class="body">Dress up, mingle, and set the tone.</p></div>
           </article>
           <article class="glass card reveal reveal-d1">
-            <span class="label">5:45 PM</span>
+            <p class="card__when">5:45 PM</p>
             <div><h3 class="t-3">Short Film Showcase</h3><p class="body">Ten student-led films across two screening blocks.</p></div>
           </article>
           <article class="glass card reveal reveal-d2">
-            <span class="label">6:45 PM</span>
+            <p class="card__when">6:45 PM</p>
             <div><h3 class="t-3">Industry Panel</h3><p class="body">The future of Black storytelling: AI, immersive media, virtual production, and new distribution.</p></div>
           </article>
           <article class="glass card reveal reveal-d3">
-            <span class="label">9:00 PM</span>
+            <p class="card__when">9:00 PM</p>
             <div><h3 class="t-3">Reception</h3><p class="body">Food, drinks, and new connections.</p></div>
           </article>
         </div>
@@ -96,7 +95,6 @@
     <section class="section section--flush">
       <div class="wrap split">
         <div class="sticky reveal">
-          <span class="label" style="display:block;margin-bottom:1.25rem">Saturday · Feb 27</span>
           <h2 class="t-2">Run of <em>show</em></h2>
           <p class="body" style="margin-top:1.25rem">Wong Auditorium, Tang Center<br>2 Amherst St, Cambridge, MA 02142</p>
         </div>
@@ -115,22 +113,22 @@
     <section class="section" id="speakers">
       <div class="wrap">
         <div class="section__head section__head--split reveal">
-          <div><span class="label" style="display:block;margin-bottom:1.25rem">Industry panel</span><h2 class="t-2">The future of<br><em>Black storytelling</em></h2></div>
+          <div><h2 class="t-2">The future of<br><em>Black storytelling</em></h2></div>
           <p class="body">Panelists announced soon. Follow <a data-link="instagram" href="https://www.instagram.com/blackexpressionartsmedia/" style="color:var(--ink)">@blackexpressionartsmedia</a>.</p>
         </div>
         <div class="cards cards--3">
           <article class="person reveal reveal-d1">
-            <div class="person__photo"><span class="label">Coming soon</span></div>
+            <div class="person__photo"></div>
             <h3>Panelist to be announced</h3>
             <p>Industry panel</p>
           </article>
           <article class="person reveal reveal-d2">
-            <div class="person__photo"><span class="label">Coming soon</span></div>
+            <div class="person__photo"></div>
             <h3>Panelist to be announced</h3>
             <p>Industry panel</p>
           </article>
           <article class="person reveal reveal-d3">
-            <div class="person__photo"><span class="label">Coming soon</span></div>
+            <div class="person__photo"></div>
             <h3>Panelist to be announced</h3>
             <p>Industry panel</p>
           </article>
@@ -141,7 +139,6 @@
     <section class="section section--flush" id="filmmakers">
       <div class="wrap">
         <div class="spotlight reveal">
-          <span class="label">Filmmakers</span>
           <h2 class="t-1">Official <em>selections</em></h2>
           <p class="sub" style="margin:1.25rem auto 0">The lineup is revealed soon. Submissions are open now.</p>
           <div class="btn-row">
@@ -154,7 +151,6 @@
     <section class="cta">
       <div class="prism prism--left" aria-hidden="true"><span class="prism__beam"></span><span class="prism__beam"></span><span class="prism__beam"></span><span class="prism__beam"></span></div>
       <div class="wrap center reveal">
-        <span class="label" style="display:block;margin-bottom:1.5rem">Wong Auditorium · Limited seating</span>
         <h2 class="t-1">Take your <em>seat.</em></h2>
         <div class="btn-row">
           <a class="btn btn--primary" data-link="tickets" href="https://www.eventbrite.com/">Get tickets <span class="arrow" aria-hidden="true">→</span></a>
@@ -166,21 +162,10 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <div class="footer__top">
-        <p class="body" style="max-width:30ch">Black Expression Arts &amp; Media.<br>Cambridge, Massachusetts.</p>
-        <ul class="footer__nav">
-          <li><a href="../about/">About</a></li>
-          <li><a href="../visions/">VISIONS 2027</a></li>
-          <li><a href="../submit/">Submit a film</a></li>
-          <li><a href="../partners/">Partners</a></li>
-          <li><a href="../contact/">Contact</a></li>
-          <li><a data-link="instagram" href="https://www.instagram.com/blackexpressionartsmedia/">Instagram ↗</a></li>
-        </ul>
-      </div>
       <p class="footer__word" aria-hidden="true">BEAM</p>
       <div class="footer__bottom">
-        <span>© <span data-year>2026</span> Black Expression Arts &amp; Media</span>
-        <span>@blackexpressionartsmedia</span>
+        <span>© <span data-year>2026</span> Black Expression Arts &amp; Media · Cambridge, MA</span>
+        <a data-link="instagram" href="https://www.instagram.com/blackexpressionartsmedia/">Instagram ↗</a>
       </div>
     </div>
   </footer>

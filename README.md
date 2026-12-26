@@ -82,19 +82,20 @@ Each event gets its own tab in the top navigation.
 
 1. Copy the `visions/` folder to a new folder (for example `summit-2028/`) and edit its content.
 2. In **every** page's header, copy the VISIONS `<li>` line in the nav and point it to the new folder.
-   (Search the files for `nav__event` to find them.)
-3. Add the event to the "Events" column in each page's footer.
+   The nav order is VISIONS, Submit, Partners, Contact, About, with events first.
 
 ## Design notes
 
 Minimal and futuristic, based on the team's Pinterest board: black space, prismatic light streaks, a spectrum palette
 from crimson through amber and cyan to violet, and frosted-glass panels. Titles lead and body copy stays short.
 
-- **Type:** *Geist* for headlines and text, *Instrument Serif* italic for accent words, and *Geist Mono* for small labels.
-- **Home scroll story:** the "fluid glass" section is a WebGL shader in `js/main.js` (`fluidGlass`). Scroll progress
-  drives the liquid, the fluted-glass ribs, and the color, while the four mission statements change one at a time.
-  The statements are plain HTML in `index.html` (`.story-step`), so you can edit or add them there.
-  Browsers without WebGL get a soft gradient instead.
+- **Type:** *Geist* for headlines and text, and *Instrument Serif* italic for accent words.
+- **Home scroll story:** the liquid glass section is a WebGL shader in `js/main.js` (`liquid glass`), modeled on the
+  dimensional glass of Apple's newer icons: a clear, thick glass body that bends the crimson, violet, and blue light
+  behind it, with bright rim highlights. As you scroll it moves from one drop, to a rising drop, to three drops, and
+  back to one larger form, while the four mission statements change one at a time. The statements are plain HTML in
+  `index.html` (`.story-step`). Browsers without WebGL get a static glass orb instead.
+- **No small text:** nothing on the site goes below about 16px. Please don't add small uppercase labels.
 - **VISIONS logo:** `assets/logos/visions-logo.png` was taken from the 2-pager and upscaled.
   Replace it with the original vector (SVG) file when you have it, keeping the same filename.
 - **Motion:** visitors who choose reduced motion in their system settings get no animation.

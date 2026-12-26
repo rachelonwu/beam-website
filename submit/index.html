@@ -14,7 +14,7 @@
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/styles.css">
 </head>
 <body>
@@ -27,11 +27,11 @@
       <nav class="nav" id="site-nav" aria-label="Primary">
         <ul class="nav__list">
           <!-- Each event gets its own tab: copy the VISIONS line on every page to add one. -->
-          <li><a href="../about/">About</a></li>
-          <li><a href="../visions/" class="nav__event">VISIONS</a></li>
+          <li><a href="../visions/">VISIONS</a></li>
           <li><a href="../submit/" aria-current="page">Submit</a></li>
           <li><a href="../partners/">Partners</a></li>
           <li><a href="../contact/">Contact</a></li>
+          <li><a href="../about/">About</a></li>
         </ul>
         <a class="btn btn--primary btn--sm" data-link="tickets" href="https://www.eventbrite.com/">Tickets <span class="arrow" aria-hidden="true">→</span></a>
       </nav>
@@ -42,7 +42,6 @@
     <section class="page-hero">
       <div class="flare" aria-hidden="true"></div>
       <div class="wrap center intro">
-        <span class="label">VISIONS 2027 · Call for films</span>
         <h1 class="t-1">Submit <em>your film</em></h1>
         <p class="sub">For emerging Black filmmakers. Short films in every genre.</p>
         <div class="btn-row"><a class="btn btn--primary" data-link="filmfreeway" href="https://filmfreeway.com/">Submit on FilmFreeway ↗</a></div>
@@ -51,7 +50,7 @@
 
     <section class="section">
       <div class="wrap split">
-        <div class="sticky reveal"><span class="label" style="display:block;margin-bottom:1.25rem">Process</span><h2 class="t-2">How it <em>works</em></h2></div>
+        <div class="sticky reveal"><h2 class="t-2">How it <em>works</em></h2></div>
         <ol class="steps">
           <li class="reveal"><div><h3 class="t-3">Read the guidelines</h3><p class="body">Eligibility, runtime, deadlines, and fees are on FilmFreeway.</p></div></li>
           <li class="reveal"><div><h3 class="t-3">Submit on FilmFreeway</h3><p class="body">Upload or link your short and complete the VISIONS form.</p></div></li>
@@ -64,8 +63,8 @@
     <section class="section section--flush">
       <div class="wrap">
         <div class="cards cards--2">
-          <div class="glass card reveal"><span class="label">Who it's for</span><div><h3 class="t-3">Emerging Black storytellers</h3><p class="body">Student-led and emerging filmmakers working in drama, comedy, documentary, experimental, or animation.</p></div></div>
-          <a class="glass card reveal reveal-d1" href="../contact/"><span class="label">Questions</span><div><h3 class="t-3">Not sure it's a fit? →</h3><p class="body">Reach out before you submit.</p></div></a>
+          <div class="glass card reveal"><div><h3 class="t-3">Emerging Black storytellers</h3><p class="body">Student-led and emerging filmmakers working in drama, comedy, documentary, experimental, or animation.</p></div></div>
+          <a class="glass card reveal reveal-d1" href="../contact/"><div><h3 class="t-3">Not sure it's a fit? →</h3><p class="body">Reach out before you submit.</p></div></a>
         </div>
       </div>
     </section>
@@ -73,21 +72,10 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <div class="footer__top">
-        <p class="body" style="max-width:30ch">Black Expression Arts &amp; Media.<br>Cambridge, Massachusetts.</p>
-        <ul class="footer__nav">
-          <li><a href="../about/">About</a></li>
-          <li><a href="../visions/">VISIONS 2027</a></li>
-          <li><a href="../submit/">Submit a film</a></li>
-          <li><a href="../partners/">Partners</a></li>
-          <li><a href="../contact/">Contact</a></li>
-          <li><a data-link="instagram" href="https://www.instagram.com/blackexpressionartsmedia/">Instagram ↗</a></li>
-        </ul>
-      </div>
       <p class="footer__word" aria-hidden="true">BEAM</p>
       <div class="footer__bottom">
-        <span>© <span data-year>2026</span> Black Expression Arts &amp; Media</span>
-        <span>@blackexpressionartsmedia</span>
+        <span>© <span data-year>2026</span> Black Expression Arts &amp; Media · Cambridge, MA</span>
+        <a data-link="instagram" href="https://www.instagram.com/blackexpressionartsmedia/">Instagram ↗</a>
       </div>
     </div>
   </footer>
