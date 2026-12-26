@@ -10,12 +10,11 @@ It runs on **GitHub Pages** for free and works with a custom domain.
 
 | Page | File | Purpose (from the user flow) |
 |---|---|---|
-| Home | `index.html` | Entry point. Routes visitors by what they want: Learn, Submit, Partner, Contact, or Tickets |
-| About | `about/index.html` | About BEAM: mission, goals, Why MIT, founders |
+| Home | `index.html` | Hero, liquid glass mission story, and the VISIONS spotlight with tickets |
+| About | `about/index.html` | About BEAM: mission, goals, Why MIT, founders, and the contact form (`#contact`) |
 | VISIONS | `visions/index.html` | Event page: 2-pager content, itinerary, speakers, filmmakers, Instagram, Eventbrite |
 | Submit a Film | `submit/index.html` | How to submit → FilmFreeway |
 | Partners | `partners/index.html` | Current partners + sponsorship contact form |
-| Contact | `contact/index.html` | Team emails, Instagram, general contact form |
 | 404 | `404.html` | Not-found page |
 
 Shared files: `css/styles.css` (all styling), `js/main.js` (links, forms, countdown, animation), `assets/`.
@@ -82,7 +81,7 @@ Each event gets its own tab in the top navigation.
 
 1. Copy the `visions/` folder to a new folder (for example `summit-2028/`) and edit its content.
 2. In **every** page's header, copy the VISIONS `<li>` line in the nav and point it to the new folder.
-   The nav order is VISIONS, Submit, Partners, Contact, About, with events first.
+   The nav order is VISIONS, Submit, Partners, About, with events first.
 
 ## Design notes
 
@@ -91,8 +90,9 @@ from crimson through amber and cyan to violet, and frosted-glass panels. Titles 
 
 - **Type:** *Geist* for headlines and text, and *Instrument Serif* italic for accent words.
 - **Home scroll story:** the liquid glass section is a WebGL shader in `js/main.js` (`liquid glass`), modeled on the
-  dimensional glass of Apple's newer icons: a clear, thick glass body that bends the crimson, violet, and blue light
-  behind it, with bright rim highlights. As you scroll it moves from one drop, to a rising drop, to three drops, and
+  dimensional glass of Apple's newer icons: a clear, thick glass body that bends the light behind it, with bright
+  rim highlights.
+  The light behind the glass is the same prismatic beam as the hero streaks (`prism()` in the shader). As you scroll it moves from one drop, to a rising drop, to three drops, and
   back to one larger form, while the four mission statements change one at a time. The statements are plain HTML in
   `index.html` (`.story-step`). Browsers without WebGL get a static glass orb instead.
 - **No small text:** nothing on the site goes below about 16px. Please don't add small uppercase labels.

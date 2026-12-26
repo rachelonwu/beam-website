@@ -125,19 +125,35 @@ window.addEventListener("resize", onScroll);
       return d;
     }
 
-    // light behind the glass: brand-tone glows with faint structure
+    // the site's prismatic beam (same stops as the hero light streaks)
+    vec3 prism(float x){
+      vec3 c = vec3(0.0);
+      c = mix(c, vec3(0.77, 0.09, 0.16), smoothstep(0.00, 0.22, x));   // crimson
+      c = mix(c, vec3(1.00, 0.35, 0.16), smoothstep(0.22, 0.34, x));   // orange
+      c = mix(c, vec3(1.00, 0.69, 0.18), smoothstep(0.34, 0.44, x));   // amber
+      c = mix(c, vec3(1.00, 0.96, 0.92), smoothstep(0.44, 0.50, x));   // warm white
+      c = mix(c, vec3(0.21, 0.79, 1.00), smoothstep(0.50, 0.58, x));   // cyan
+      c = mix(c, vec3(0.18, 0.30, 1.00), smoothstep(0.58, 0.70, x));   // blue
+      c = mix(c, vec3(0.48, 0.17, 1.00), smoothstep(0.70, 0.82, x));   // violet
+      c = mix(c, vec3(0.0),              smoothstep(0.82, 1.00, x));
+      return c;
+    }
+    vec3 beam(float u, float center, float width){
+      return prism(clamp((u - center) / width + 0.5, 0.0, 1.0));
+    }
+
+    // light behind the glass: diagonal prismatic beams that sweep across as you scroll
     vec3 scene(vec2 p, float t, float s){
-      vec3 col = vec3(0.010, 0.010, 0.016);
-      vec2 g1 = vec2(-0.55 + 0.10*sin(t*0.6), 0.24 + 0.10*cos(t*0.5 + s*3.0));
-      vec2 g2 = vec2( 0.55 + 0.08*cos(t*0.4), -0.16 + 0.12*sin(t*0.7 + s*2.0));
-      vec2 g3 = vec2( 0.05 + 0.35*sin(t*0.3 + s*4.0), -0.50);
-      vec2 g4 = vec2( 0.30 - 0.30*s, 0.44);
-      col += vec3(0.86, 0.07, 0.20) * exp(-dot(p-g1, p-g1) * 7.0) * 0.75;   // crimson
-      col += vec3(0.48, 0.18, 1.00) * exp(-dot(p-g2, p-g2) * 7.5) * 0.75;   // violet
-      col += vec3(0.16, 0.32, 1.00) * exp(-dot(p-g3, p-g3) * 8.0) * 0.70;   // blue
-      col += vec3(1.00, 0.42, 0.30) * exp(-dot(p-g4, p-g4) * 18.0) * 0.40;  // warm accent
-      float lines = smoothstep(0.985, 1.0, 0.5 + 0.5*sin((p.x*0.8 + p.y)*34.0));
-      col += lines * 0.035;
+      vec2 dir = vec2(0.883, -0.469);                                   // ~28deg, matching the hero streaks
+      float u = dot(p, dir);
+      float v = dot(p, vec2(-dir.y, dir.x));
+      u += 0.025*sin(v*3.0 + t*0.8);                                    // slight liquid shimmer
+      float sweep = mix(0.55, -0.55, s);
+      vec3 col = vec3(0.010, 0.010, 0.014);
+      col += beam(u, sweep + 0.06*sin(t*0.5),          0.60) * 0.55;    // wide, soft
+      col += beam(u, sweep + 0.30 + 0.04*sin(t*0.7),   0.16) * 0.85;    // medium
+      col += beam(u, sweep + 0.44 + 0.03*cos(t*0.6),   0.05) * 0.80;    // thin, sharp
+      col += beam(u, sweep - 0.42 + 0.05*cos(t*0.4),   0.30) * 0.30;    // faint companion
       return col;
     }
 
