@@ -364,3 +364,5 @@ body::after { /* grain */
 .person .person__bio + a { display: inline-block; margin-top: .6rem; }
 .word-count { color: var(--faint); font-size: 1rem; transition: color .2s; }
 .word-count.is-met { color: #8fe3b0; }
+
+.t-2--sm { font-size: clamp(1.9rem, 3.4vw, 3rem); }
