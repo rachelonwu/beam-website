@@ -366,3 +366,4 @@ body::after { /* grain */
 .word-count.is-met { color: #8fe3b0; }
 
 .t-2--sm { font-size: clamp(1.9rem, 3.4vw, 3rem); }
+.section--near { padding-top: clamp(3rem, 6vw, 5rem); }
