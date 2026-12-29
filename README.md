@@ -15,7 +15,7 @@ It runs on **GitHub Pages** for free and works with a custom domain.
 | Team | `team/index.html` | Founders and executive board: photo and bio placeholders |
 | VISIONS | `visions/index.html` | Event page: what VISIONS is, its three goals, panel, the night (2-pager text), run of show, Why MIT, filmmakers |
 | Submit a Film | `submit/index.html` | How to submit → FilmFreeway |
-| Partners | `partners/index.html` | Current partners + sponsorship contact form |
+| Partners | `partners/index.html` | Why partner + sponsorship contact form |
 | 404 | `404.html` | Not-found page |
 
 Shared files: `css/styles.css` (all styling), `js/main.js` (links, forms, countdown, animation), `assets/`.
@@ -36,7 +36,6 @@ Content to replace in the HTML:
   (the HTML comment in each card shows the exact tag to use). Fill in names, positions, and bios.
 - **About copy**: the About page and the home page scroll story use placeholder text describing BEAM. Edit as needed.
 - **Speakers**: `visions/index.html`, section `#speakers`.
-- **Partner logos**: `partners/index.html`, the "Partner logo" boxes.
 - **BEAM logo**: `assets/logos/beam-logo.png` (header and footer). The tab icon (`assets/favicon.png`) uses the logo's "B".
 - **Social share image**: `assets/og-image.svg` is a placeholder. Facebook, iMessage, and LinkedIn previews need a
   PNG or JPG, so export a 1200×630 `og-image.png` and update the `og:image` tag on each page.
