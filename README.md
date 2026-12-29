@@ -102,3 +102,6 @@ from crimson through amber and cyan to violet, and frosted-glass panels. Titles 
 - Colors and fonts are CSS variables at the top of `css/styles.css`.
 
 - **Contact forms:** both message fields require at least 100 words (set by `data-min-words` on the textarea).
+
+- **After editing CSS or JS:** bump `VER` in the page generator, or change the `?v=` number on the `styles.css` and `main.js`
+  links in each page, so visitors' browsers load the new files instead of cached copies.
