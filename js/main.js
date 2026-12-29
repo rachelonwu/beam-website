@@ -303,6 +303,24 @@ if ("IntersectionObserver" in window && !reduceMotion) {
   reveals.forEach((el) => el.classList.add("is-in"));
 }
 
+/* ---------- minimum word count on message fields ---------- */
+const countWords = (text) => (text.trim().match(/\S+/g) || []).length;
+document.querySelectorAll("textarea[data-min-words]").forEach((ta) => {
+  const min = Number(ta.dataset.minWords);
+  const out = document.getElementById(ta.getAttribute("aria-describedby"));
+  const update = () => {
+    const n = countWords(ta.value);
+    if (out) {
+      out.textContent = `${n} / ${min} words`;
+      out.classList.toggle("is-met", n >= min);
+    }
+    ta.setCustomValidity(n >= min ? "" : `Please write at least ${min} words (${n} so far).`);
+  };
+  ta.addEventListener("input", update);
+  ta.form && ta.form.addEventListener("reset", () => setTimeout(update));
+  update();
+});
+
 /* ---------- forms ---------- */
 document.querySelectorAll("form[data-form]").forEach((form) => {
   const cfg = SITE.forms[form.dataset.form];

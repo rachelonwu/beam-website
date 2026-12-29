@@ -11,8 +11,9 @@ It runs on **GitHub Pages** for free and works with a custom domain.
 | Page | File | Purpose (from the user flow) |
 |---|---|---|
 | Home | `index.html` | Hero, liquid glass mission story, and the VISIONS spotlight with tickets |
-| About | `about/index.html` | About BEAM: mission, goals, Why MIT, founders, and the contact form (`#contact`) |
-| VISIONS | `visions/index.html` | Event page: 2-pager content, itinerary, speakers, filmmakers, Instagram, Eventbrite |
+| About | `about/index.html` | About BEAM (placeholder copy based on the BEAM Instagram post) and the contact form (`#contact`) |
+| Team | `team/index.html` | Founders and executive board: photo and bio placeholders |
+| VISIONS | `visions/index.html` | Event page: what VISIONS is, its three goals, panel, the night (2-pager text), run of show, Why MIT, filmmakers |
 | Submit a Film | `submit/index.html` | How to submit → FilmFreeway |
 | Partners | `partners/index.html` | Current partners + sponsorship contact form |
 | 404 | `404.html` | Not-found page |
@@ -31,12 +32,12 @@ All of these live in the `SITE` block at the top of **`js/main.js`**:
 
 Content to replace in the HTML:
 
-- **Founder photos**: add images to `assets/team/` and replace the "Photo" placeholders in `about/index.html`
-  (the HTML comment in each card shows the exact tag to use). Also confirm the titles under each name.
+- **Team photos and bios**: add images to `assets/team/` and replace the placeholders in `team/index.html`
+  (the HTML comment in each card shows the exact tag to use). Fill in names, positions, and bios.
+- **About copy**: the About page and the home page scroll story use placeholder text describing BEAM. Edit as needed.
 - **Speakers**: `visions/index.html`, section `#speakers`.
 - **Partner logos**: `partners/index.html`, the "Partner logo" boxes.
-- **BEAM logo**: the header uses a text wordmark. If BEAM has a logo file, put it in `assets/logos/` and replace the
-  `.brand` link contents in each page's header.
+- **BEAM logo**: `assets/logos/beam-logo.png` (header and footer). The tab icon (`assets/favicon.png`) uses the logo's "B".
 - **Social share image**: `assets/og-image.svg` is a placeholder. Facebook, iMessage, and LinkedIn previews need a
   PNG or JPG, so export a 1200×630 `og-image.png` and update the `og:image` tag on each page.
 
@@ -81,7 +82,7 @@ Each event gets its own tab in the top navigation.
 
 1. Copy the `visions/` folder to a new folder (for example `summit-2028/`) and edit its content.
 2. In **every** page's header, copy the VISIONS `<li>` line in the nav and point it to the new folder.
-   The nav order is VISIONS, Submit, Partners, About, with events first.
+   The nav order is VISIONS, Submit, Partners, Team, About, with events first.
 
 ## Design notes
 
@@ -99,3 +100,5 @@ from crimson through amber and cyan to violet, and frosted-glass panels. Titles 
   Replace it with the original vector (SVG) file when you have it, keeping the same filename.
 - **Motion:** visitors who choose reduced motion in their system settings get no animation.
 - Colors and fonts are CSS variables at the top of `css/styles.css`.
+
+- **Contact forms:** both message fields require at least 100 words (set by `data-min-words` on the textarea).
