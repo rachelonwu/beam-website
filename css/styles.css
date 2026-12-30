@@ -370,9 +370,17 @@ body::after { /* grain */
 #about-visions .section__head { margin-bottom: clamp(3.5rem, 7vw, 6.5rem); }
 
 /* two panels side by side (VISIONS: selections + tickets) */
-.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-.duo .spotlight { padding: clamp(2.75rem, 5vw, 4.5rem) clamp(1.5rem, 3vw, 2.5rem); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 3.5vw, 3rem); max-width: 1120px; }
+.duo .spotlight { padding: clamp(2.4rem, 4.4vw, 3.9rem) clamp(1.5rem, 3vw, 2.5rem); display: flex; flex-direction: column; align-items: center; justify-content: center; }
 .duo .spotlight .sub { margin: 1.1rem auto 0; }
 .duo .spotlight .btn-row { margin-top: 2rem; }
 .spotlight > .prism { position: absolute; z-index: 0; }
 @media (max-width: 900px) { .duo { grid-template-columns: 1fr; } }
+.duo .t-2 { font-size: clamp(2.1rem, 4.9vw, 4.25rem); }
+
+/* panelist placeholder text inside the photo box */
+.person__photo--tba { display: grid; place-items: center; }
+.person__photo--tba span { color: var(--dim); font-size: 1.2rem; letter-spacing: -0.01em; }
+
+/* One Night: 4 across, title right under the time */
+#program .card { justify-content: flex-start; gap: 1.25rem; }

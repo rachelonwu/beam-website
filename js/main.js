@@ -11,6 +11,8 @@ const SITE = {
     // TODO: paste the VISIONS FilmFreeway submission page URL
     filmfreeway: "https://filmfreeway.com/",
     instagram: "https://www.instagram.com/blackexpressionartsmedia/",
+    // TODO: paste the link to the submission guidelines PDF
+    guidelines: "",
   },
 
   // Forms post to Formspree (https://formspree.io). Paste each form's ID
@@ -307,14 +309,18 @@ if ("IntersectionObserver" in window && !reduceMotion) {
 const countWords = (text) => (text.trim().match(/\S+/g) || []).length;
 document.querySelectorAll("textarea[data-min-words]").forEach((ta) => {
   const min = Number(ta.dataset.minWords);
+  const max = Number(ta.dataset.maxWords) || Infinity;
   const out = document.getElementById(ta.getAttribute("aria-describedby"));
   const update = () => {
     const n = countWords(ta.value);
+    const ok = n >= min && n <= max;
     if (out) {
-      out.textContent = `${n} / ${min} words`;
-      out.classList.toggle("is-met", n >= min);
+      out.textContent = `${n} / ${max === Infinity ? min : max} words`;
+      out.classList.toggle("is-met", ok);
     }
-    ta.setCustomValidity(n >= min ? "" : `Please write at least ${min} words (${n} so far).`);
+    ta.setCustomValidity(ok ? "" : n < min
+      ? `Please write at least ${min} words (${n} so far).`
+      : `Please keep it to ${max} words or fewer (${n} so far).`);
   };
   ta.addEventListener("input", update);
   ta.form && ta.form.addEventListener("reset", () => setTimeout(update));
